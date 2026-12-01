@@ -8,8 +8,8 @@
   --line: #E2D7C7;
   --brand: #18281E;
   --brand-d: #101c15;
-  --accent: #C96A32;
-  --accent-d: #b35822;
+  --accent: #B5551D;
+  --accent-d: #964314;
   --ink: #18281E;
   --sage: #DDE6DF;
   --paper: #FAF6F0;
@@ -43,7 +43,8 @@ summary,
 }
 
 html {
-  scroll-behavior: smooth
+  scroll-behavior: smooth;
+  overflow-x: clip
 }
 
 body {
@@ -51,6 +52,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font: 15.5px/1.65 var(--sans);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility
@@ -243,9 +245,12 @@ nav a.on {
 @media(max-width:768px) {
   .bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    min-height: 60px;
+    min-height: 58px;
+    padding-top: 8px;
+    padding-bottom: 8px;
     gap: 8px
   }
 
@@ -269,21 +274,42 @@ nav a.on {
   }
 
   nav {
-    gap: 4px
-  }
-
-  nav a:not(.keep) {
-    display: none
+    gap: 6px
   }
 
   nav a {
-    padding: 6px 12px;
-    font-size: .84rem
+    padding: 7px 13px;
+    font-size: .86rem;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center
   }
 
   .cta {
-    padding: 8px 16px;
-    font-size: .84rem
+    padding: 9px 16px;
+    font-size: .84rem;
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center
+  }
+}
+
+@media(max-width:600px) {
+  .bar {
+    gap: 6px 10px
+  }
+
+  .bar nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding-top: 6px;
+    border-top: 1px solid rgba(226, 215, 199, .7)
+  }
+
+  .bar nav a {
+    padding: 6px 14px;
+    font-size: .88rem
   }
 }
 
@@ -1512,8 +1538,10 @@ footer .grid {
   gap: 28px
 }
 
+footer h3,
 footer h4 {
   margin: 0 0 8px;
+  font-size: 1rem;
   color: #fff
 }
 
@@ -2039,6 +2067,7 @@ footer a:hover {
 }
 
 .home-dot {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 999px;
@@ -2048,6 +2077,12 @@ footer a:hover {
   cursor: pointer;
   padding: 0;
   transition: background .2s, transform .2s;
+}
+
+.home-dot::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
 }
 
 .home-dot.active {

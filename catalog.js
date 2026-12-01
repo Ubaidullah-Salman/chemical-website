@@ -41,7 +41,7 @@
         Array.prototype.forEach.call(nav.children, function (dot, i) {
           var on = i === index;
           dot.classList.toggle("active", on);
-          dot.setAttribute("aria-selected", on ? "true" : "false");
+          dot.setAttribute("aria-pressed", on ? "true" : "false");
         });
       }
       if (badge) badge.textContent = (index + 1) + " / " + imgs.length;
@@ -64,8 +64,8 @@
         var dot = document.createElement("button");
         dot.type = "button";
         dot.className = "slider-dot";
-        dot.setAttribute("role", "tab");
         dot.setAttribute("aria-label", "Show photo " + (i + 1) + " of " + imgs.length);
+        dot.setAttribute("aria-pressed", i === 0 ? "true" : "false");
         dot.addEventListener("click", function (e) {
           e.stopPropagation();
           show(i);
